@@ -1,0 +1,369 @@
+/* Couleurs : --c = couleur forte, --s = fond doux */
+.blue {
+  --c: #2f80ed;
+  --s: #eaf2fe;
+}
+.green {
+  --c: #27ae7a;
+  --s: #e7f7f0;
+}
+.purple {
+  --c: #9b6de3;
+  --s: #f2ecfc;
+}
+.yellow {
+  --c: #f5b63f;
+  --s: #fef5e4;
+}
+.teal {
+  --c: #14b8c4;
+  --s: #e4f8f9;
+}
+.red {
+  --c: #ec6b6b;
+  --s: #fdeded;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+h3 {
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+.subtitle {
+  color: var(--grey);
+  margin: 4px 0 20px;
+}
+
+.banner {
+  background: var(--gradient);
+  color: #fff;
+  border-radius: 24px;
+  padding: 22px 28px;
+  box-shadow: var(--shadow);
+}
+.banner h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.filters,
+.periods {
+  display: flex;
+  gap: 8px;
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.periods button,
+.filters select {
+  border: 0;
+  border-radius: 18px;
+  padding: 9px 20px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  font:
+    600 0.8rem Inter,
+    sans-serif;
+}
+.periods button.active {
+  background: #fff;
+  color: var(--blue);
+}
+.filters select option {
+  color: var(--ink);
+}
+
+/* Cartes KPI */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--s);
+  box-shadow: var(--shadow);
+}
+.kpi i {
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--c);
+}
+.kpi strong {
+  font-size: 1.6rem;
+}
+.kpi span {
+  font-size: 0.75rem;
+  color: var(--grey);
+}
+/* petite courbe décorative */
+.kpi::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 14px;
+  width: 56px;
+  height: 28px;
+  background: var(--c);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M2 24C12 22 14 12 24 15S38 20 42 10 50 6 54 3' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Grille des graphiques */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) 260px;
+  gap: 16px;
+}
+.card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.small {
+  grid-column: span 2;
+}
+.large {
+  grid-column: span 3;
+}
+.activity {
+  grid-column: 7;
+  grid-row: 1 / span 2;
+}
+
+/* Camembert et donut */
+.round {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.pie,
+.donut {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+}
+.pie {
+  position: relative;
+  background: conic-gradient(#2f80ed 0 35%, #27ae7a 0 60%, #f5b63f 0 80%, #ec6b6b 0 90%, #9b6de3 0);
+}
+.pie span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.p1 {
+  left: 77%;
+  top: 36%;
+}
+.p2 {
+  left: 55%;
+  top: 80%;
+}
+.p3 {
+  left: 21%;
+  top: 59%;
+}
+.donut {
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#27ae7a 0 70%, #f5b63f 0 90%, #ec6b6b 0);
+}
+.donut > div {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.donut strong {
+  font-size: 1.4rem;
+}
+.donut small {
+  color: var(--grey);
+  font-size: 0.65rem;
+}
+.legend {
+  font-size: 0.75rem;
+  line-height: 2.1;
+}
+.legend div::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Courbe et nuage de points */
+.plot {
+  display: flex;
+  gap: 10px;
+  height: 180px;
+}
+.y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--grey);
+}
+.x {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 0 32px;
+  font-size: 0.65rem;
+  color: var(--grey);
+}
+.line,
+.points {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.line polygon {
+  fill: #2f80ed;
+  opacity: 0.18;
+}
+.line polyline {
+  fill: none;
+  stroke: #2f80ed;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.points {
+  position: relative;
+  background: repeating-linear-gradient(#e6effa 0 1px, transparent 1px 33.2%);
+  border-bottom: 1px solid #e6effa;
+}
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Barres */
+.bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e6effa;
+}
+.bar {
+  position: relative;
+  width: 36px;
+  border-radius: 10px 10px 0 0;
+  background: var(--c);
+}
+.bar span {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+}
+
+/* Activités */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 0.8rem;
+}
+.item i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--s);
+  color: var(--c);
+}
+.item small {
+  display: block;
+  color: var(--grey);
+}
+
+/* PC étroit */
+@media (max-width: 1350px) {
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .charts {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .activity {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+/* Tablette */
+@media (max-width: 1024px) {
+  .small {
+    grid-column: span 3;
+  }
+  .evolution,
+  .large {
+    grid-column: 1 / -1;
+  }
+}
+/* Téléphone */
+@media (max-width: 600px) {
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .charts > .card {
+    grid-column: 1;
+  }
+  .kpi::after {
+    width: 40px;
+    right: 10px;
+  }
+  .banner {
+    padding: 18px 16px;
+  }
+  .periods {
+    width: 100%;
+  }
+  .periods button {
+    flex: 1;
+    padding: 9px 4px;
+  }
+  .filters select {
+    width: 100%;
+  }
+  .bar {
+    width: 26px;
+  }
+  .bar span {
+    font-size: 0.55rem;
+  }
+}

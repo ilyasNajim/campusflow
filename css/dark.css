@@ -1,0 +1,63 @@
+/* Mode sombre : actif quand <html data-theme="dark"> */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --card: #141e33;
+  --ink: #e8eefc;
+  --grey: #95a3c3;
+  --blue-soft: #1c2c4d;
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Fonds doux des couleurs */
+[data-theme="dark"] .blue {
+  --s: #172a4d;
+}
+[data-theme="dark"] .green {
+  --s: #12332b;
+}
+[data-theme="dark"] .purple {
+  --s: #2a2147;
+}
+[data-theme="dark"] .yellow {
+  --s: #38301a;
+}
+[data-theme="dark"] .teal {
+  --s: #10323a;
+}
+[data-theme="dark"] .red {
+  --s: #3a2029;
+}
+
+/* Textes bleus plus clairs pour rester lisibles */
+[data-theme="dark"] .icon-btn,
+[data-theme="dark"] .lang,
+[data-theme="dark"] th,
+[data-theme="dark"] .soft,
+[data-theme="dark"] .pages button:not(.active),
+[data-theme="dark"] .menu a:hover:not(.active) {
+  color: #6ec1ff;
+}
+
+/* Détails qui avaient une couleur fixe */
+[data-theme="dark"] .kpi i {
+  background: var(--card);
+}
+[data-theme="dark"] input,
+[data-theme="dark"] .panel select,
+[data-theme="dark"] .fields select {
+  border-color: #2a3a5e;
+}
+[data-theme="dark"] td,
+[data-theme="dark"] .bars,
+[data-theme="dark"] .points {
+  border-color: #24324f;
+}
+[data-theme="dark"] .points {
+  background: repeating-linear-gradient(#24324f 0 1px, transparent 1px 33.2%);
+}
+
+/* Bannière moins éblouissante */
+[data-theme="dark"] .banner {
+  background: linear-gradient(135deg, #0b3f84, #1565b8);
+}

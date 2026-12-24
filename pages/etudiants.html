@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Étudiants | CampusFlow</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/crud.css" />
+    <link rel="stylesheet" href="../css/dark.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+
+    <aside class="sidebar">
+      <a class="logo" href="dashboard.html"><i class="fa-solid fa-graduation-cap"></i>CampusFlow</a>
+      <nav class="menu">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="etudiants.html" class="active"><i class="fa-solid fa-users"></i>Étudiants</a>
+        <a href="clubs.html"><i class="fa-solid fa-star"></i>Clubs</a>
+        <a href="evenements.html"><i class="fa-solid fa-calendar-days"></i>Événements</a>
+        <a href="inscriptions.html"><i class="fa-solid fa-square-check"></i>Inscriptions</a>
+        <a href="salles.html"><i class="fa-solid fa-door-open"></i>Salles</a>
+      </nav>
+    </aside>
+    <label class="overlay" for="menu-toggle"></label>
+
+    <div class="content">
+      <header class="header">
+        <label class="burger" for="menu-toggle" aria-label="Menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <span class="logo-mobile"><span>CampusFlow</span></span>
+        <button class="icon-btn" aria-label="Mode sombre"><i class="fa-solid fa-moon"></i></button>
+        <select class="lang" aria-label="Langue">
+          <option>FR</option>
+          <option>EN</option>
+          <option>AR</option>
+        </select>
+        <div class="user">
+          <span class="avatar">A</span>
+          <span class="user-info"><strong>Admin</strong><small>Administrateur</small></span>
+        </div>
+        <button class="icon-btn" aria-label="Déconnexion">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </header>
+
+      <main>
+        <h1>Étudiants</h1>
+        <p class="subtitle">Accueil / Étudiants</p>
+
+        <!-- En-tête -->
+        <section class="banner">
+          <div>
+            <h2>Gestion des étudiants</h2>
+            <p>Gérez les étudiants de l’établissement</p>
+          </div>
+          <div class="banner-buttons">
+            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a class="btn white" href="#modal"
+              ><i class="fa-solid fa-plus"></i> Ajouter un étudiant</a
+            >
+          </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats">
+          <div class="stat blue"><strong>1 250</strong><span>Total</span></div>
+          <div class="stat green"><strong>1 180</strong><span>Actifs</span></div>
+          <div class="stat red"><strong>70</strong><span>Inactifs</span></div>
+          <div class="stat purple"><strong>6</strong><span>Filières</span></div>
+        </section>
+
+        <!-- Filtres, tableau et pagination -->
+        <section class="panel">
+          <div class="filters">
+            <input type="search" placeholder="Rechercher par nom ou e-mail" />
+            <select aria-label="Filière">
+              <option>Filière</option>
+              <option>IA</option>
+              <option>Info</option>
+              <option>Business</option>
+            </select>
+            <select aria-label="Niveau">
+              <option>Niveau</option>
+              <option>L1</option>
+              <option>L2</option>
+              <option>L3</option>
+            </select>
+            <button class="btn soft">Réinitialiser</button>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nom et prénom</th>
+                  <th>E-mail</th>
+                  <th>Téléphone</th>
+                  <th>Filière</th>
+                  <th>Niveau</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID">ST001</td>
+                  <td data-label="Nom"><span class="initial blue">A</span>Ahmed El Amrani</td>
+                  <td data-label="E-mail">ahmed@uni.ma</td>
+                  <td data-label="Téléphone">0612345678</td>
+                  <td data-label="Filière"><span class="badge purple">IA</span></td>
+                  <td data-label="Niveau">L3</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">ST002</td>
+                  <td data-label="Nom"><span class="initial purple">S</span>Sara Benali</td>
+                  <td data-label="E-mail">sara@uni.ma</td>
+                  <td data-label="Téléphone">0623456789</td>
+                  <td data-label="Filière"><span class="badge blue">Info</span></td>
+                  <td data-label="Niveau">L2</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">ST003</td>
+                  <td data-label="Nom"><span class="initial green">Y</span>Youssef Karam</td>
+                  <td data-label="E-mail">youssef@uni.ma</td>
+                  <td data-label="Téléphone">0634567890</td>
+                  <td data-label="Filière"><span class="badge blue">Info</span></td>
+                  <td data-label="Niveau">L1</td>
+                  <td data-label="Statut"><span class="badge red">Inactif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">ST004</td>
+                  <td data-label="Nom"><span class="initial yellow">F</span>Fatima Zahra</td>
+                  <td data-label="E-mail">fatima@uni.ma</td>
+                  <td data-label="Téléphone">0645678901</td>
+                  <td data-label="Filière"><span class="badge yellow">Business</span></td>
+                  <td data-label="Niveau">L3</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <label
+              >Lignes par page :
+              <select>
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select></label
+            >
+            <div class="pages">
+              <button>‹</button><button class="active">1</button><button>2</button><button>3</button
+              ><button>›</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fenêtre modale -->
+        <div class="modal" id="modal">
+          <form class="modal-box">
+            <div class="modal-head">
+              <h3>Ajouter un étudiant</h3>
+              <a href="#" aria-label="Fermer">✕</a>
+            </div>
+            <div class="fields">
+              <label>Nom<input type="text" /></label>
+              <label>Prénom<input type="text" /></label>
+              <label>E-mail<input type="email" /></label>
+              <label>Téléphone<input type="tel" /></label>
+              <label
+                >Filière<select>
+                  <option>IA</option>
+                  <option>Info</option>
+                  <option>Business</option>
+                </select></label
+              >
+              <label
+                >Niveau d’études<select>
+                  <option>L1</option>
+                  <option>L2</option>
+                  <option>L3</option>
+                </select></label
+              >
+              <label>Date d’inscription<input type="date" /></label>
+              <label
+                >Statut<select>
+                  <option>Actif</option>
+                  <option>Inactif</option>
+                </select></label
+              >
+            </div>
+            <div class="modal-buttons">
+              <a class="btn soft" href="#">Annuler</a>
+              <button type="button" class="btn primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

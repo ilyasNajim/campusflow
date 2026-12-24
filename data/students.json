@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ST001",
+    "nom": "El Amrani",
+    "prenom": "Ahmed",
+    "email": "ahmed@uni.ma",
+    "telephone": "0612345678",
+    "filiere": "IA",
+    "niveau": "L3",
+    "dateInscription": "2026-09-10",
+    "statut": "Actif"
+  },
+  {
+    "id": "ST002",
+    "nom": "Benali",
+    "prenom": "Sara",
+    "email": "sara@uni.ma",
+    "telephone": "0623456789",
+    "filiere": "Info",
+    "niveau": "L2",
+    "dateInscription": "2026-09-12",
+    "statut": "Actif"
+  },
+  {
+    "id": "ST003",
+    "nom": "Karam",
+    "prenom": "Youssef",
+    "email": "youssef@uni.ma",
+    "telephone": "0634567890",
+    "filiere": "Info",
+    "niveau": "L1",
+    "dateInscription": "2026-09-15",
+    "statut": "Inactif"
+  },
+  {
+    "id": "ST004",
+    "nom": "Zahra",
+    "prenom": "Fatima",
+    "email": "fatima@uni.ma",
+    "telephone": "0645678901",
+    "filiere": "Business",
+    "niveau": "L3",
+    "dateInscription": "2026-09-15",
+    "statut": "Actif"
+  }
+]

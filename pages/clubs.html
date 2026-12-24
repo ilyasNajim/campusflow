@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clubs | CampusFlow</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/crud.css" />
+    <link rel="stylesheet" href="../css/dark.css">
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+
+    <aside class="sidebar">
+      <a class="logo" href="dashboard.html"><i class="fa-solid fa-graduation-cap"></i>CampusFlow</a>
+      <nav class="menu">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="etudiants.html"><i class="fa-solid fa-users"></i>Étudiants</a>
+        <a href="clubs.html" class="active"><i class="fa-solid fa-star"></i>Clubs</a>
+        <a href="evenements.html"><i class="fa-solid fa-calendar-days"></i>Événements</a>
+        <a href="inscriptions.html"><i class="fa-solid fa-square-check"></i>Inscriptions</a>
+        <a href="salles.html"><i class="fa-solid fa-door-open"></i>Salles</a>
+      </nav>
+    </aside>
+    <label class="overlay" for="menu-toggle"></label>
+
+    <div class="content">
+      <header class="header">
+        <label class="burger" for="menu-toggle" aria-label="Menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <span class="logo-mobile"><span>CampusFlow</span></span>
+        <button class="icon-btn" aria-label="Mode sombre"><i class="fa-solid fa-moon"></i></button>
+        <select class="lang" aria-label="Langue">
+          <option>FR</option>
+          <option>EN</option>
+          <option>AR</option>
+        </select>
+        <div class="user">
+          <span class="avatar">A</span>
+          <span class="user-info"><strong>Admin</strong><small>Administrateur</small></span>
+        </div>
+        <button class="icon-btn" aria-label="Déconnexion">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </header>
+
+      <main>
+        <h1>Clubs</h1>
+        <p class="subtitle">Accueil / Clubs</p>
+
+        <!-- En-tête -->
+        <section class="banner">
+          <div>
+            <h2>Gestion des clubs</h2>
+            <p>Gérez les clubs universitaires</p>
+          </div>
+          <div class="banner-buttons">
+            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a class="btn white" href="#modal"><i class="fa-solid fa-plus"></i> Ajouter un club</a>
+          </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats">
+          <div class="stat blue"><strong>18</strong><span>Total clubs</span></div>
+          <div class="stat green"><strong>15</strong><span>Actifs</span></div>
+          <div class="stat red"><strong>3</strong><span>Inactifs</span></div>
+          <div class="stat purple"><strong>605</strong><span>Membres</span></div>
+        </section>
+
+        <!-- Filtres, tableau et pagination -->
+        <section class="panel">
+          <div class="filters">
+            <input type="search" placeholder="Rechercher un club par nom" />
+            <select aria-label="Catégorie">
+              <option>Catégorie</option>
+              <option>Informatique</option>
+              <option>Technologie</option>
+              <option>Sport</option>
+              <option>Business</option>
+              <option>IA</option>
+            </select>
+            <select aria-label="Statut">
+              <option>Statut</option>
+              <option>Actif</option>
+              <option>Inactif</option>
+            </select>
+            <button class="btn soft">Réinitialiser</button>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nom du club</th>
+                  <th>Catégorie</th>
+                  <th>Responsable</th>
+                  <th>Création</th>
+                  <th>Membres</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID">CL001</td>
+                  <td data-label="Club"><span class="initial blue">I</span>Club Informatique</td>
+                  <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
+                  <td data-label="Responsable">Ahmed Amine</td>
+                  <td data-label="Création">12/09/2024</td>
+                  <td data-label="Membres">120</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">CL002</td>
+                  <td data-label="Club"><span class="initial purple">R</span>Club Robotique</td>
+                  <td data-label="Catégorie"><span class="badge purple">Technologie</span></td>
+                  <td data-label="Responsable">Youssef Karam</td>
+                  <td data-label="Création">03/10/2024</td>
+                  <td data-label="Membres">85</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">CL003</td>
+                  <td data-label="Club"><span class="initial green">S</span>Club Sportif</td>
+                  <td data-label="Catégorie"><span class="badge green">Sport</span></td>
+                  <td data-label="Responsable">Fatima Zahra</td>
+                  <td data-label="Création">15/10/2024</td>
+                  <td data-label="Membres">200</td>
+                  <td data-label="Statut"><span class="badge green">Actif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">CL004</td>
+                  <td data-label="Club">
+                    <span class="initial yellow">E</span>Club Entrepreneuriat
+                  </td>
+                  <td data-label="Catégorie"><span class="badge yellow">Business</span></td>
+                  <td data-label="Responsable">Omar Tahiri</td>
+                  <td data-label="Création">02/11/2024</td>
+                  <td data-label="Membres">90</td>
+                  <td data-label="Statut"><span class="badge red">Inactif</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <label
+              >Lignes par page :
+              <select>
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select></label
+            >
+            <div class="pages">
+              <button>‹</button><button class="active">1</button><button>2</button><button>3</button
+              ><button>›</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fenêtre modale -->
+        <div class="modal" id="modal">
+          <form class="modal-box">
+            <div class="modal-head">
+              <h3>Ajouter un club</h3>
+              <a href="#" aria-label="Fermer">✕</a>
+            </div>
+            <div class="fields">
+              <label>Nom du club<input type="text" /></label>
+              <label
+                >Catégorie<select>
+                  <option>Informatique</option>
+                  <option>Technologie</option>
+                  <option>Sport</option>
+                  <option>Business</option>
+                  <option>IA</option>
+                </select></label
+              >
+              <label>Responsable<input type="text" /></label>
+              <label>Date de création<input type="date" /></label>
+              <label>Nombre de membres<input type="number" /></label>
+              <label
+                >Statut<select>
+                  <option>Actif</option>
+                  <option>Inactif</option>
+                </select></label
+              >
+              <label>Description<input type="text" /></label>
+            </div>
+            <div class="modal-buttons">
+              <a class="btn soft" href="#">Annuler</a>
+              <button type="button" class="btn primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

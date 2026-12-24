@@ -1,0 +1,17 @@
+/* Couleurs et réglages communs (fichier partagé avec le binôme) */
+:root {
+  --blue: #0d6fe0;
+  --blue-light: #2ba6ff;
+  --blue-soft: #eaf2fe;
+  --ink: #0f1f3d;
+  --grey: #6b7a99;
+  --bg: #f5f9ff;
+  --card: #ffffff;
+  --shadow: 0 8px 22px rgba(13, 89, 191, 0.1);
+  --gradient: linear-gradient(135deg, var(--blue), var(--blue-light));
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 2px; }
