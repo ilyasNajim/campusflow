@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connexion | CampusFlow</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/dark.css" />
+  </head>
+  <body>
+    <div class="login">
+      <!-- Section 1 : présentation -->
+      <section class="intro">
+        <div class="brand"><i class="fa-solid fa-graduation-cap"></i> CampusFlow</div>
+        <div>
+          <h1>Simplifying University Life.</h1>
+          <p>Étudiants, clubs, événements et salles, réunis sur une seule plateforme.</p>
+        </div>
+        <div class="features">
+          <div><i class="fa-solid fa-users"></i><span>Étudiants</span></div>
+          <div><i class="fa-solid fa-calendar-days"></i><span>Événements</span></div>
+          <div><i class="fa-solid fa-star"></i><span>Clubs</span></div>
+        </div>
+      </section>
+
+      <!-- Section 2 : formulaire -->
+      <section class="form-side">
+        <select class="language" aria-label="Langue">
+          <option>FR</option>
+          <option>EN</option>
+          <option>AR</option>
+        </select>
+
+        <form id="login-form" action="pages/dashboard.html">
+          <h2>Bon retour</h2>
+          <p class="hint">Connectez-vous à votre espace</p>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="admin@app.com" required />
+
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+
+          <div class="error" id="error"></div>
+          <button type="submit">Se connecter</button>
+
+          <p class="accounts">
+            Admin : admin@app.com / admin123<br />User : user@app.com / user123
+          </p>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

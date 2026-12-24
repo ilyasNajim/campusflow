@@ -1,0 +1,154 @@
+/* PC : deux colonnes */
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--card);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 20px;
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--gradient);
+  color: #fff;
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.intro h1 {
+  max-width: 520px;
+  font-size: 3.5rem;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.intro p {
+  max-width: 420px;
+  line-height: 1.6;
+}
+.features {
+  display: flex;
+  gap: 14px;
+}
+.features div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.features i {
+  font-size: 1.5rem;
+}
+
+.form-side {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 72px 24px 32px;
+}
+.language {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  border: 0;
+  border-radius: 18px;
+  padding: 9px 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+h2 {
+  font-size: 2.2rem;
+}
+.hint {
+  color: var(--grey);
+  margin-bottom: 18px;
+}
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+input {
+  padding: 15px 18px;
+  margin-bottom: 10px;
+  border: 1px solid #cfe0f8;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.error {
+  min-height: 18px;
+  color: #e05252;
+  font-size: 0.8rem;
+}
+button {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.accounts {
+  margin-top: 14px;
+  color: var(--grey);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* Tablette : présentation en haut, formulaire en bas */
+@media (max-width: 1024px) {
+  .login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .intro {
+    margin: 0;
+    border-radius: 0 0 32px 32px;
+    padding: 40px;
+  }
+  .intro h1 {
+    font-size: 2.6rem;
+  }
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+  .intro {
+    padding: 28px 20px;
+    gap: 20px;
+  }
+  .intro h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .features {
+    display: none;
+  }
+  .language {
+    top: 16px;
+    right: 16px;
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+}
