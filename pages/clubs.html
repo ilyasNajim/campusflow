@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
-    <link rel="stylesheet" href="../css/dark.css">
+    <link rel="stylesheet" href="../css/dark.css" />
   </head>
   <body>
     <input type="checkbox" id="menu-toggle" />
@@ -65,8 +65,12 @@
             <p>Gérez les clubs universitaires</p>
           </div>
           <div class="banner-buttons">
-            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a class="btn white" href="#modal"><i class="fa-solid fa-plus"></i> Ajouter un club</a>
+            <button class="btn glass" id="btn-export">
+              <i class="fa-solid fa-download"></i> Exporter CSV
+            </button>
+            <a class="btn white" href="#modal" id="btn-ajouter"
+              ><i class="fa-solid fa-plus"></i> Ajouter un club</a
+            >
           </div>
         </section>
 
@@ -81,151 +85,65 @@
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" placeholder="Rechercher un club par nom" />
-            <select aria-label="Catégorie">
-              <option>Catégorie</option>
+            <input type="search" id="recherche" placeholder="Rechercher un club par nom" />
+            <select id="filtre-categorie" aria-label="Catégorie">
+              <option value="">Catégorie</option>
               <option>Informatique</option>
               <option>Technologie</option>
               <option>Sport</option>
               <option>Business</option>
               <option>IA</option>
             </select>
-            <select aria-label="Statut">
-              <option>Statut</option>
+            <select id="filtre-statut" aria-label="Statut">
+              <option value="">Statut</option>
               <option>Actif</option>
               <option>Inactif</option>
             </select>
-            <button class="btn soft">Réinitialiser</button>
+            <button type="button" class="btn soft" id="reinitialiser">Réinitialiser</button>
           </div>
 
           <div class="table-box">
             <table>
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Nom du club</th>
-                  <th>Catégorie</th>
-                  <th>Responsable</th>
-                  <th>Création</th>
-                  <th>Membres</th>
-                  <th>Statut</th>
+                  <th data-tri="id">ID</th>
+                  <th data-tri="nom">Nom du club</th>
+                  <th data-tri="categorie">Catégorie</th>
+                  <th data-tri="responsable">Responsable</th>
+                  <th data-tri="dateCreation">Création</th>
+                  <th data-tri="membres">Membres</th>
+                  <th data-tri="statut">Statut</th>
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td data-label="ID">CL001</td>
-                  <td data-label="Club"><span class="initial blue">I</span>Club Informatique</td>
-                  <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
-                  <td data-label="Responsable">Ahmed Amine</td>
-                  <td data-label="Création">12/09/2024</td>
-                  <td data-label="Membres">120</td>
-                  <td data-label="Statut"><span class="badge green">Actif</span></td>
-                  <td data-label="Actions">
-                    <button class="action blue" aria-label="Voir">
-                      <i class="fa-solid fa-eye"></i>
-                    </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
-                    <button class="action red" aria-label="Supprimer">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td data-label="ID">CL002</td>
-                  <td data-label="Club"><span class="initial purple">R</span>Club Robotique</td>
-                  <td data-label="Catégorie"><span class="badge purple">Technologie</span></td>
-                  <td data-label="Responsable">Youssef Karam</td>
-                  <td data-label="Création">03/10/2024</td>
-                  <td data-label="Membres">85</td>
-                  <td data-label="Statut"><span class="badge green">Actif</span></td>
-                  <td data-label="Actions">
-                    <button class="action blue" aria-label="Voir">
-                      <i class="fa-solid fa-eye"></i>
-                    </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
-                    <button class="action red" aria-label="Supprimer">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td data-label="ID">CL003</td>
-                  <td data-label="Club"><span class="initial green">S</span>Club Sportif</td>
-                  <td data-label="Catégorie"><span class="badge green">Sport</span></td>
-                  <td data-label="Responsable">Fatima Zahra</td>
-                  <td data-label="Création">15/10/2024</td>
-                  <td data-label="Membres">200</td>
-                  <td data-label="Statut"><span class="badge green">Actif</span></td>
-                  <td data-label="Actions">
-                    <button class="action blue" aria-label="Voir">
-                      <i class="fa-solid fa-eye"></i>
-                    </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
-                    <button class="action red" aria-label="Supprimer">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td data-label="ID">CL004</td>
-                  <td data-label="Club">
-                    <span class="initial yellow">E</span>Club Entrepreneuriat
-                  </td>
-                  <td data-label="Catégorie"><span class="badge yellow">Business</span></td>
-                  <td data-label="Responsable">Omar Tahiri</td>
-                  <td data-label="Création">02/11/2024</td>
-                  <td data-label="Membres">90</td>
-                  <td data-label="Statut"><span class="badge red">Inactif</span></td>
-                  <td data-label="Actions">
-                    <button class="action blue" aria-label="Voir">
-                      <i class="fa-solid fa-eye"></i>
-                    </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
-                    <button class="action red" aria-label="Supprimer">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
 
           <div class="pagination">
             <label
               >Lignes par page :
-              <select>
+              <select id="par-page">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
               </select></label
             >
-            <div class="pages">
-              <button>‹</button><button class="active">1</button><button>2</button><button>3</button
-              ><button>›</button>
-            </div>
+            <div class="pages" id="pages"></div>
           </div>
         </section>
 
         <!-- Fenêtre modale -->
         <div class="modal" id="modal">
-          <form class="modal-box">
+          <form class="modal-box" id="form-club" novalidate>
             <div class="modal-head">
               <h3>Ajouter un club</h3>
               <a href="#" aria-label="Fermer">✕</a>
             </div>
             <div class="fields">
-              <label>Nom du club<input type="text" /></label>
+              <label>Nom du club<input id="nom" /></label>
               <label
-                >Catégorie<select>
+                >Catégorie<select id="categorie">
                   <option>Informatique</option>
                   <option>Technologie</option>
                   <option>Sport</option>
@@ -233,24 +151,26 @@
                   <option>IA</option>
                 </select></label
               >
-              <label>Responsable<input type="text" /></label>
-              <label>Date de création<input type="date" /></label>
-              <label>Nombre de membres<input type="number" /></label>
+              <label>Responsable<input id="responsable" /></label>
+              <label>Date de création<input id="dateCreation" type="date" /></label>
+              <label>Nombre de membres<input id="membres" type="number" min="0" /></label>
               <label
-                >Statut<select>
+                >Statut<select id="statut">
                   <option>Actif</option>
                   <option>Inactif</option>
                 </select></label
               >
-              <label>Description<input type="text" /></label>
+              <label>Description<input id="description" /></label>
             </div>
             <div class="modal-buttons">
               <a class="btn soft" href="#">Annuler</a>
-              <button type="button" class="btn primary">Enregistrer</button>
+              <button type="submit" class="btn primary">Enregistrer</button>
             </div>
           </form>
         </div>
       </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/clubs.js"></script>
   </body>
 </html>

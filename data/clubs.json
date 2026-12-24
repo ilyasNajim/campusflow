@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CL001",
+    "nom": "Club Informatique",
+    "description": "Programmation et développement",
+    "categorie": "Informatique",
+    "responsable": "Ahmed Amine",
+    "dateCreation": "2024-09-12",
+    "membres": 120,
+    "statut": "Actif"
+  },
+  {
+    "id": "CL002",
+    "nom": "Club Robotique",
+    "description": "Robotique et nouvelles technologies",
+    "categorie": "Technologie",
+    "responsable": "Youssef Karam",
+    "dateCreation": "2024-10-03",
+    "membres": 85,
+    "statut": "Actif"
+  },
+  {
+    "id": "CL003",
+    "nom": "Club Sportif",
+    "description": "Activités sportives et compétitions",
+    "categorie": "Sport",
+    "responsable": "Fatima Zahra",
+    "dateCreation": "2024-10-15",
+    "membres": 200,
+    "statut": "Actif"
+  },
+  {
+    "id": "CL004",
+    "nom": "Club Entrepreneuriat",
+    "description": "Entrepreneuriat et création de projets",
+    "categorie": "Business",
+    "responsable": "Omar Tahiri",
+    "dateCreation": "2024-11-02",
+    "membres": 90,
+    "statut": "Inactif"
+  }
+]
