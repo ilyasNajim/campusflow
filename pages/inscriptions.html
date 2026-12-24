@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inscriptions | CampusFlow</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/crud.css" />
+    <link rel="stylesheet" href="../css/dark.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+
+    <aside class="sidebar">
+      <a class="logo" href="dashboard.html"><i class="fa-solid fa-graduation-cap"></i>CampusFlow</a>
+      <nav class="menu">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="etudiants.html"><i class="fa-solid fa-users"></i>Étudiants</a>
+        <a href="clubs.html"><i class="fa-solid fa-star"></i>Clubs</a>
+        <a href="evenements.html"><i class="fa-solid fa-calendar-days"></i>Événements</a>
+        <a href="inscriptions.html" class="active"
+          ><i class="fa-solid fa-square-check"></i>Inscriptions</a
+        >
+        <a href="salles.html"><i class="fa-solid fa-door-open"></i>Salles</a>
+      </nav>
+    </aside>
+    <label class="overlay" for="menu-toggle"></label>
+
+    <div class="content">
+      <header class="header">
+        <label class="burger" for="menu-toggle" aria-label="Menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <span class="logo-mobile"><span>CampusFlow</span></span>
+        <button class="icon-btn" aria-label="Mode sombre"><i class="fa-solid fa-moon"></i></button>
+        <select class="lang" aria-label="Langue">
+          <option>FR</option>
+          <option>EN</option>
+          <option>AR</option>
+        </select>
+        <div class="user">
+          <span class="avatar">A</span>
+          <span class="user-info"><strong>Admin</strong><small>Administrateur</small></span>
+        </div>
+        <button class="icon-btn" aria-label="Déconnexion">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </header>
+
+      <main>
+        <h1>Inscriptions</h1>
+        <p class="subtitle">Accueil / Inscriptions</p>
+
+        <!-- En-tête -->
+        <section class="banner">
+          <div>
+            <h2>Gestion des inscriptions</h2>
+            <p>Suivez les inscriptions aux événements</p>
+          </div>
+          <div class="banner-buttons">
+            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a class="btn white" href="#modal"
+              ><i class="fa-solid fa-plus"></i> Ajouter une inscription</a
+            >
+          </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats">
+          <div class="stat blue"><strong>2 340</strong><span>Total</span></div>
+          <div class="stat green"><strong>1 638</strong><span>Confirmées</span></div>
+          <div class="stat yellow"><strong>468</strong><span>En attente</span></div>
+          <div class="stat red"><strong>234</strong><span>Annulées</span></div>
+        </section>
+
+        <!-- Filtres, tableau et pagination -->
+        <section class="panel">
+          <div class="filters">
+            <input type="search" aria-label="Recherche" placeholder="Rechercher un étudiant" />
+            <select aria-label="Événement">
+              <option>Événement</option>
+              <option>Hackathon</option>
+              <option>Conférence IA</option>
+              <option>Atelier Web</option>
+              <option>Tournoi</option>
+            </select>
+            <select aria-label="Statut">
+              <option>Statut</option>
+              <option>Confirmée</option>
+              <option>En attente</option>
+              <option>Annulée</option>
+            </select>
+            <input type="date" aria-label="Date" />
+            <button class="btn soft">Réinitialiser</button>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Étudiant</th>
+                  <th>Événement</th>
+                  <th>Date</th>
+                  <th>Statut</th>
+                  <th>Présence</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID">INS001</td>
+                  <td data-label="Étudiant"><span class="initial blue">A</span>Ahmed El Amrani</td>
+                  <td data-label="Événement">Hackathon</td>
+                  <td data-label="Date">05/12/2026</td>
+                  <td data-label="Statut"><span class="badge green">Confirmée</span></td>
+                  <td data-label="Présence"><span class="badge green">Présent</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">INS002</td>
+                  <td data-label="Étudiant"><span class="initial purple">S</span>Sara Benali</td>
+                  <td data-label="Événement">Conférence IA</td>
+                  <td data-label="Date">06/12/2026</td>
+                  <td data-label="Statut"><span class="badge yellow">En attente</span></td>
+                  <td data-label="Présence">—</td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">INS003</td>
+                  <td data-label="Étudiant"><span class="initial green">Y</span>Youssef Karam</td>
+                  <td data-label="Événement">Atelier Web</td>
+                  <td data-label="Date">06/12/2026</td>
+                  <td data-label="Statut"><span class="badge green">Confirmée</span></td>
+                  <td data-label="Présence"><span class="badge red">Absent</span></td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="ID">INS004</td>
+                  <td data-label="Étudiant"
+                    ><span class="initial yellow">F</span>Fatima Zahra</td
+                  >
+                  <td data-label="Événement">Tournoi</td>
+                  <td data-label="Date">09/12/2026</td>
+                  <td data-label="Statut"><span class="badge red">Annulée</span></td>
+                  <td data-label="Présence">—</td>
+                  <td data-label="Actions">
+                    <button class="action blue" aria-label="Voir">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a class="action yellow" href="#modal" aria-label="Modifier"
+                      ><i class="fa-solid fa-pen"></i
+                    ></a>
+                    <button class="action red" aria-label="Supprimer">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <label
+              >Lignes par page :
+              <select>
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select></label
+            >
+            <div class="pages">
+              <button>‹</button><button class="active">1</button><button>2</button><button>3</button
+              ><button>›</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Règles métier -->
+        <section class="rules">
+          <h3>Règles métier</h3>
+          <ul class="rules-list">
+            <li class="rule blue"><span class="num">1</span>Pas de double inscription</li>
+            <li class="rule green"><span class="num">2</span>Ne pas dépasser la capacité</li>
+            <li class="rule yellow">
+              <span class="num">3</span>Les annulées ne sont pas confirmées
+            </li>
+            <li class="rule purple">
+              <span class="num">4</span>Présence renseignée après l’événement
+            </li>
+          </ul>
+        </section>
+
+        <!-- Fenêtre modale -->
+        <div class="modal" id="modal">
+          <form class="modal-box wide">
+            <div class="modal-head">
+              <h3>Ajouter une inscription</h3>
+              <a href="#" aria-label="Fermer">✕</a>
+            </div>
+            <div class="fields three">
+              <label
+                >Étudiant<select>
+                  <option>Ahmed El Amrani</option>
+                  <option>Sara Benali</option>
+                  <option>Youssef Karam</option>
+                  <option>Fatima Zahra</option>
+                </select></label
+              >
+              <label
+                >Événement<select>
+                  <option>Hackathon</option>
+                  <option>Conférence IA</option>
+                  <option>Atelier Web</option>
+                  <option>Tournoi</option>
+                </select></label
+              >
+              <label>Date d’inscription<input type="date" /></label>
+              <label
+                >Statut<select>
+                  <option>En attente</option>
+                  <option>Confirmée</option>
+                  <option>Annulée</option>
+                </select></label
+              >
+              <label
+                >Présence<select>
+                  <option>—</option>
+                  <option>Présent</option>
+                  <option>Absent</option>
+                </select></label
+              >
+            </div>
+            <div class="modal-buttons">
+              <a class="btn soft" href="#">Annuler</a>
+              <button type="button" class="btn primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
