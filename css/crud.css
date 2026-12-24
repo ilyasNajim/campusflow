@@ -307,3 +307,15 @@ td {
     grid-template-columns: 1fr;
   }
 }
+
+th[data-tri] {
+  cursor: pointer;
+}
+
+.erreur {
+  color: #e05252;
+  font-weight: 500;
+}
+.details {
+  white-space: pre-line;
+}
