@@ -307,3 +307,73 @@ td {
     grid-template-columns: 1fr;
   }
 }
+
+/* Pages Événements, Inscriptions et Salles : modale 3 colonnes + règles métier */
+.modal-box.wide {
+  max-width: 860px;
+}
+.fields.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.fields .wide {
+  grid-column: span 2;
+}
+
+.rules {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.rules h3 {
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.rules-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--s);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.rule .num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Tablette : modale sur 2 colonnes */
+@media (max-width: 1024px) {
+  .fields.three {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Téléphone : modale sur 1 colonne, ouverte depuis le haut de l'écran */
+@media (max-width: 600px) {
+  .fields.three {
+    grid-template-columns: 1fr;
+  }
+  .fields .wide {
+    grid-column: auto;
+  }
+  .modal:target {
+    place-items: start center;
+  }
+}
