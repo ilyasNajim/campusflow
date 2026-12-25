@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+    <script src="../js/inscriptions.js" defer></script>
   </head>
   <body>
     <input type="checkbox" id="menu-toggle" />
@@ -67,8 +68,8 @@
             <p>Suivez les inscriptions aux événements</p>
           </div>
           <div class="banner-buttons">
-            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a class="btn white" href="#modal"
+            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a id="btn-ajouter" class="btn white" href="#modal"
               ><i class="fa-solid fa-plus"></i> Ajouter une inscription</a
             >
           </div>
@@ -76,31 +77,31 @@
 
         <!-- Statistiques -->
         <section class="stats">
-          <div class="stat blue"><strong>2 340</strong><span>Total</span></div>
-          <div class="stat green"><strong>1 638</strong><span>Confirmées</span></div>
-          <div class="stat yellow"><strong>468</strong><span>En attente</span></div>
-          <div class="stat red"><strong>234</strong><span>Annulées</span></div>
+          <div class="stat blue"><strong id="stat-total">2 340</strong><span>Total</span></div>
+          <div class="stat green"><strong id="stat-confirmees">1 638</strong><span>Confirmées</span></div>
+          <div class="stat yellow"><strong id="stat-attente">468</strong><span>En attente</span></div>
+          <div class="stat red"><strong id="stat-annulees">234</strong><span>Annulées</span></div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" aria-label="Recherche" placeholder="Rechercher un étudiant" />
-            <select aria-label="Événement">
-              <option>Événement</option>
+            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher un étudiant" />
+            <select id="filtre-evenement" aria-label="Événement">
+              <option value="">Événement</option>
               <option>Hackathon</option>
               <option>Conférence IA</option>
               <option>Atelier Web</option>
               <option>Tournoi</option>
             </select>
-            <select aria-label="Statut">
-              <option>Statut</option>
+            <select id="filtre-statut" aria-label="Statut">
+              <option value="">Statut</option>
               <option>Confirmée</option>
               <option>En attente</option>
               <option>Annulée</option>
             </select>
-            <input type="date" aria-label="Date" />
-            <button class="btn soft">Réinitialiser</button>
+            <input type="date" id="filtre-date" aria-label="Date" />
+            <button id="reinitialiser" class="btn soft">Réinitialiser</button>
           </div>
 
           <div class="table-box">
@@ -116,7 +117,7 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="corps-tableau">
                 <tr>
                   <td data-label="ID">INS001</td>
                   <td data-label="Étudiant"><span class="initial blue">A</span>Ahmed El Amrani</td>
@@ -202,13 +203,13 @@
           <div class="pagination">
             <label
               >Lignes par page :
-              <select>
+              <select id="par-page">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
               </select></label
             >
-            <div class="pages">
+            <div class="pages" id="pages">
               <button>‹</button><button class="active">1</button><button>2</button><button>3</button
               ><button>›</button>
             </div>
@@ -232,38 +233,32 @@
 
         <!-- Fenêtre modale -->
         <div class="modal" id="modal">
-          <form class="modal-box wide">
+          <form id="form-inscription" class="modal-box wide">
             <div class="modal-head">
               <h3>Ajouter une inscription</h3>
               <a href="#" aria-label="Fermer">✕</a>
             </div>
             <div class="fields three">
               <label
-                >Étudiant<select>
-                  <option>Ahmed El Amrani</option>
-                  <option>Sara Benali</option>
-                  <option>Youssef Karam</option>
-                  <option>Fatima Zahra</option>
+                >Étudiant<select id="etudiant">
+                  <!-- Les options sont ajoutées par JavaScript à partir des étudiants existants -->
                 </select></label
               >
               <label
-                >Événement<select>
-                  <option>Hackathon</option>
-                  <option>Conférence IA</option>
-                  <option>Atelier Web</option>
-                  <option>Tournoi</option>
+                >Événement<select id="evenement">
+                  <!-- Les options sont ajoutées par JavaScript à partir des événements existants -->
                 </select></label
               >
-              <label>Date d’inscription<input type="date" /></label>
+              <label>Date d’inscription<input type="date" id="dateInscription" /></label>
               <label
-                >Statut<select>
+                >Statut<select id="statut">
                   <option>En attente</option>
                   <option>Confirmée</option>
                   <option>Annulée</option>
                 </select></label
               >
               <label
-                >Présence<select>
+                >Présence<select id="presence">
                   <option>—</option>
                   <option>Présent</option>
                   <option>Absent</option>
@@ -272,7 +267,7 @@
             </div>
             <div class="modal-buttons">
               <a class="btn soft" href="#">Annuler</a>
-              <button type="button" class="btn primary">Enregistrer</button>
+              <button type="submit" class="btn primary">Enregistrer</button>
             </div>
           </form>
         </div>

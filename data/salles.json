@@ -1,0 +1,110 @@
+[
+  {
+    "id": "S001",
+    "nom": "Salle A1",
+    "batiment": "Bâtiment A",
+    "capacite": 100,
+    "type": "Cours",
+    "equipements": "Projecteur",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S002",
+    "nom": "Labo B2",
+    "batiment": "Bâtiment B",
+    "capacite": 40,
+    "type": "Laboratoire",
+    "equipements": "PC",
+    "disponible": "Maintenance"
+  },
+  {
+    "id": "S003",
+    "nom": "Amphi C",
+    "batiment": "Bâtiment C",
+    "capacite": 300,
+    "type": "Amphithéâtre",
+    "equipements": "Sonorisation",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S004",
+    "nom": "Salle D1",
+    "batiment": "Bâtiment D",
+    "capacite": 60,
+    "type": "Cours",
+    "equipements": "Vidéo",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S005",
+    "nom": "Salle A2",
+    "batiment": "Bâtiment A",
+    "capacite": 80,
+    "type": "Cours",
+    "equipements": "Projecteur",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S006",
+    "nom": "Salle A3",
+    "batiment": "Bâtiment A",
+    "capacite": 50,
+    "type": "Cours",
+    "equipements": "Tableau blanc",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S007",
+    "nom": "Labo B1",
+    "batiment": "Bâtiment B",
+    "capacite": 30,
+    "type": "Laboratoire",
+    "equipements": "PC",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S008",
+    "nom": "Labo B3",
+    "batiment": "Bâtiment B",
+    "capacite": 35,
+    "type": "Laboratoire",
+    "equipements": "PC, Imprimante 3D",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S009",
+    "nom": "Amphi D",
+    "batiment": "Bâtiment D",
+    "capacite": 250,
+    "type": "Amphithéâtre",
+    "equipements": "Sonorisation, Micros",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S010",
+    "nom": "Salle C1",
+    "batiment": "Bâtiment C",
+    "capacite": 60,
+    "type": "Cours",
+    "equipements": "Visioconférence",
+    "disponible": "Disponible"
+  },
+  {
+    "id": "S011",
+    "nom": "Salle C2",
+    "batiment": "Bâtiment C",
+    "capacite": 45,
+    "type": "Cours",
+    "equipements": "Tableau blanc",
+    "disponible": "Maintenance"
+  },
+  {
+    "id": "S012",
+    "nom": "Salle D2",
+    "batiment": "Bâtiment D",
+    "capacite": 70,
+    "type": "Cours",
+    "equipements": "Vidéo, Projecteur",
+    "disponible": "Disponible"
+  }
+]
