@@ -16,42 +16,58 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/theme.js" defer></script>
     <script src="../js/evenements.js" defer></script>
   </head>
+
   <body>
     <input type="checkbox" id="menu-toggle" />
 
     <aside class="sidebar">
-      <a class="logo" href="dashboard.html"><i class="fa-solid fa-graduation-cap"></i>CampusFlow</a>
+      <a class="logo" href="dashboard.html">
+        <i class="fa-solid fa-graduation-cap"></i>CampusFlow
+      </a>
       <nav class="menu">
         <a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
         <a href="etudiants.html"><i class="fa-solid fa-users"></i>Étudiants</a>
         <a href="clubs.html"><i class="fa-solid fa-star"></i>Clubs</a>
-        <a href="evenements.html" class="active"
-          ><i class="fa-solid fa-calendar-days"></i>Événements</a
-        >
-        <a href="inscriptions.html"><i class="fa-solid fa-square-check"></i>Inscriptions</a>
+        <a href="evenements.html" class="active">
+          <i class="fa-solid fa-calendar-days"></i>Événements
+        </a>
+        <a href="inscriptions.html"> <i class="fa-solid fa-square-check"></i>Inscriptions </a>
         <a href="salles.html"><i class="fa-solid fa-door-open"></i>Salles</a>
       </nav>
     </aside>
+
     <label class="overlay" for="menu-toggle"></label>
 
     <div class="content">
       <header class="header">
-        <label class="burger" for="menu-toggle" aria-label="Menu"
-          ><i class="fa-solid fa-bars"></i
-        ></label>
+        <label class="burger" for="menu-toggle" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </label>
         <span class="logo-mobile"><span>CampusFlow</span></span>
-        <button class="icon-btn" aria-label="Mode sombre"><i class="fa-solid fa-moon"></i></button>
+
+        <button class="icon-btn" aria-label="Mode sombre">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
         <select class="lang" aria-label="Langue">
           <option>FR</option>
           <option>EN</option>
           <option>AR</option>
         </select>
+
         <div class="user">
           <span class="avatar">A</span>
-          <span class="user-info"><strong>Admin</strong><small>Administrateur</small></span>
+          <span class="user-info">
+            <strong>Admin</strong>
+            <small>Administrateur</small>
+          </span>
         </div>
+
         <button class="icon-btn" aria-label="Déconnexion">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
@@ -68,43 +84,66 @@
             <p>Organisez et suivez les événements</p>
           </div>
           <div class="banner-buttons">
-            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a id="btn-ajouter" class="btn white" href="#modal"
-              ><i class="fa-solid fa-plus"></i> Ajouter un événement</a
-            >
+            <button id="btn-export" class="btn glass">
+              <i class="fa-solid fa-download"></i> Exporter CSV
+            </button>
+            <a id="btn-ajouter" class="btn white" href="#modal">
+              <i class="fa-solid fa-plus"></i> Ajouter un événement
+            </a>
           </div>
         </section>
 
         <!-- Statistiques -->
         <section class="stats">
-          <div class="stat blue"><strong id="stat-total">45</strong><span>Total</span></div>
-          <div class="stat purple"><strong id="stat-avenir">20</strong><span>À venir</span></div>
-          <div class="stat green"><strong id="stat-termines">25</strong><span>Terminés</span></div>
-          <div class="stat yellow"><strong id="stat-inscrits">2 340</strong><span>Inscrits</span></div>
+          <div class="stat blue">
+            <strong id="stat-total">45</strong>
+            <span>Total</span>
+          </div>
+          <div class="stat purple">
+            <strong id="stat-avenir">20</strong>
+            <span>À venir</span>
+          </div>
+          <div class="stat green">
+            <strong id="stat-termines">25</strong>
+            <span>Terminés</span>
+          </div>
+          <div class="stat yellow">
+            <strong id="stat-inscrits">2 340</strong>
+            <span>Inscrits</span>
+          </div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher par titre" />
+            <input
+              type="search"
+              id="recherche"
+              aria-label="Recherche"
+              placeholder="Rechercher par titre"
+            />
+
             <select id="filtre-categorie" aria-label="Catégorie">
               <option value="">Catégorie</option>
               <option>Informatique</option>
               <option>IA</option>
               <option>Sport</option>
             </select>
+
             <select id="filtre-statut" aria-label="Statut">
               <option value="">Statut</option>
               <option>À venir</option>
               <option>En cours</option>
               <option>Terminé</option>
             </select>
+
             <select id="filtre-club" aria-label="Club">
               <option value="">Club</option>
               <option>Club Info</option>
               <option>Club IA</option>
               <option>Club Sportif</option>
             </select>
+
             <button id="reinitialiser" class="btn soft">Réinitialiser</button>
           </div>
 
@@ -125,94 +164,114 @@
                   <th>Actions</th>
                 </tr>
               </thead>
+
               <tbody id="corps-tableau">
                 <tr>
                   <td data-label="ID">EV001</td>
                   <td data-label="Titre">Hackathon</td>
-                  <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
+                  <td data-label="Catégorie">
+                    <span class="badge blue">Informatique</span>
+                  </td>
                   <td data-label="Club">Club Info</td>
                   <td data-label="Salle">Salle A1</td>
                   <td data-label="Date">25/01/2027</td>
                   <td data-label="Début">09:00</td>
                   <td data-label="Capacité">100</td>
                   <td data-label="Inscrits">64</td>
-                  <td data-label="Statut"><span class="badge blue">À venir</span></td>
+                  <td data-label="Statut">
+                    <span class="badge blue">À venir</span>
+                  </td>
                   <td data-label="Actions">
                     <button class="action blue" aria-label="Voir">
                       <i class="fa-solid fa-eye"></i>
                     </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
+                    <a class="action yellow" href="#modal" aria-label="Modifier">
+                      <i class="fa-solid fa-pen"></i>
+                    </a>
                     <button class="action red" aria-label="Supprimer">
                       <i class="fa-solid fa-trash"></i>
                     </button>
                   </td>
                 </tr>
+
                 <tr>
                   <td data-label="ID">EV002</td>
                   <td data-label="Titre">Conférence IA</td>
-                  <td data-label="Catégorie"><span class="badge purple">IA</span></td>
+                  <td data-label="Catégorie">
+                    <span class="badge purple">IA</span>
+                  </td>
                   <td data-label="Club">Club IA</td>
                   <td data-label="Salle">Amphi C</td>
                   <td data-label="Date">28/01/2027</td>
                   <td data-label="Début">14:00</td>
                   <td data-label="Capacité">80</td>
                   <td data-label="Inscrits">52</td>
-                  <td data-label="Statut"><span class="badge blue">À venir</span></td>
+                  <td data-label="Statut">
+                    <span class="badge blue">À venir</span>
+                  </td>
                   <td data-label="Actions">
                     <button class="action blue" aria-label="Voir">
                       <i class="fa-solid fa-eye"></i>
                     </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
+                    <a class="action yellow" href="#modal" aria-label="Modifier">
+                      <i class="fa-solid fa-pen"></i>
+                    </a>
                     <button class="action red" aria-label="Supprimer">
                       <i class="fa-solid fa-trash"></i>
                     </button>
                   </td>
                 </tr>
+
                 <tr>
                   <td data-label="ID">EV003</td>
                   <td data-label="Titre">Tournoi</td>
-                  <td data-label="Catégorie"><span class="badge green">Sport</span></td>
+                  <td data-label="Catégorie">
+                    <span class="badge green">Sport</span>
+                  </td>
                   <td data-label="Club">Club Sportif</td>
                   <td data-label="Salle">Amphi C</td>
                   <td data-label="Date">10/12/2026</td>
                   <td data-label="Début">10:00</td>
                   <td data-label="Capacité">200</td>
                   <td data-label="Inscrits">180</td>
-                  <td data-label="Statut"><span class="badge green">Terminé</span></td>
+                  <td data-label="Statut">
+                    <span class="badge green">Terminé</span>
+                  </td>
                   <td data-label="Actions">
                     <button class="action blue" aria-label="Voir">
                       <i class="fa-solid fa-eye"></i>
                     </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
+                    <a class="action yellow" href="#modal" aria-label="Modifier">
+                      <i class="fa-solid fa-pen"></i>
+                    </a>
                     <button class="action red" aria-label="Supprimer">
                       <i class="fa-solid fa-trash"></i>
                     </button>
                   </td>
                 </tr>
+
                 <tr>
                   <td data-label="ID">EV004</td>
                   <td data-label="Titre">Atelier Web</td>
-                  <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
+                  <td data-label="Catégorie">
+                    <span class="badge blue">Informatique</span>
+                  </td>
                   <td data-label="Club">Club Info</td>
                   <td data-label="Salle">Salle D1</td>
                   <td data-label="Date">22/12/2026</td>
                   <td data-label="Début">15:00</td>
                   <td data-label="Capacité">40</td>
                   <td data-label="Inscrits">38</td>
-                  <td data-label="Statut"><span class="badge yellow">En cours</span></td>
+                  <td data-label="Statut">
+                    <span class="badge yellow">En cours</span>
+                  </td>
                   <td data-label="Actions">
                     <button class="action blue" aria-label="Voir">
                       <i class="fa-solid fa-eye"></i>
                     </button>
-                    <a class="action yellow" href="#modal" aria-label="Modifier"
-                      ><i class="fa-solid fa-pen"></i
-                    ></a>
+                    <a class="action yellow" href="#modal" aria-label="Modifier">
+                      <i class="fa-solid fa-pen"></i>
+                    </a>
                     <button class="action red" aria-label="Supprimer">
                       <i class="fa-solid fa-trash"></i>
                     </button>
@@ -223,17 +282,21 @@
           </div>
 
           <div class="pagination">
-            <label
-              >Lignes par page :
+            <label>
+              Lignes par page :
               <select id="par-page">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
-              </select></label
-            >
+              </select>
+            </label>
+
             <div class="pages" id="pages">
-              <button>‹</button><button class="active">1</button><button>2</button><button>3</button
-              ><button>›</button>
+              <button>‹</button>
+              <button class="active">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button>›</button>
             </div>
           </div>
         </section>
@@ -243,11 +306,16 @@
           <h3>Règles métier</h3>
           <ul class="rules-list">
             <li class="rule blue">
-              <span class="num">1</span>Pas deux événements dans la même salle en même temps
+              <span class="num">1</span>
+              Pas deux événements dans la même salle en même temps
             </li>
-            <li class="rule green"><span class="num">2</span>Capacité de la salle suffisante</li>
+            <li class="rule green">
+              <span class="num">2</span>
+              Capacité de la salle suffisante
+            </li>
             <li class="rule yellow">
-              <span class="num">3</span>Salle en maintenance non sélectionnable
+              <span class="num">3</span>
+              Salle en maintenance non sélectionnable
             </li>
           </ul>
         </section>
@@ -259,41 +327,78 @@
               <h3>Ajouter un événement</h3>
               <a href="#" aria-label="Fermer">✕</a>
             </div>
+
             <div class="fields three">
-              <label>Titre<input type="text" id="titre" /></label>
-              <label
-                >Catégorie<select id="categorie">
+              <label>
+                Titre
+                <input type="text" id="titre" />
+              </label>
+
+              <label>
+                Catégorie
+                <select id="categorie">
                   <option>Informatique</option>
                   <option>IA</option>
                   <option>Sport</option>
-                </select></label
-              >
-              <label
-                >Club organisateur<select id="club">
+                </select>
+              </label>
+
+              <label>
+                Club organisateur
+                <select id="club">
                   <option>Club Info</option>
                   <option>Club IA</option>
                   <option>Club Sportif</option>
-                </select></label
-              >
-              <label
-                >Salle<select id="salle">
+                </select>
+              </label>
+
+              <label>
+                Salle
+                <select id="salle">
                   <!-- Les options sont ajoutées par JavaScript à partir des salles existantes -->
-                </select></label
-              >
-              <label>Date<input type="date" id="date" /></label>
-              <label>Heure de début<input type="time" id="heureDebut" /></label>
-              <label>Heure de fin<input type="time" id="heureFin" /></label>
-              <label>Capacité maximale<input type="number" id="capacite" /></label>
-              <label>Image<input type="text" id="image" /></label>
-              <label
-                >Statut<select id="statut">
+                </select>
+              </label>
+
+              <label>
+                Date
+                <input type="date" id="date" />
+              </label>
+
+              <label>
+                Heure de début
+                <input type="time" id="heureDebut" />
+              </label>
+
+              <label>
+                Heure de fin
+                <input type="time" id="heureFin" />
+              </label>
+
+              <label>
+                Capacité maximale
+                <input type="number" id="capacite" />
+              </label>
+
+              <label>
+                Image
+                <input type="text" id="image" />
+              </label>
+
+              <label>
+                Statut
+                <select id="statut">
                   <option>À venir</option>
                   <option>En cours</option>
                   <option>Terminé</option>
-                </select></label
-              >
-              <label class="wide">Description<input type="text" id="description" /></label>
+                </select>
+              </label>
+
+              <label class="wide">
+                Description
+                <input type="text" id="description" />
+              </label>
             </div>
+
             <div class="modal-buttons">
               <a class="btn soft" href="#">Annuler</a>
               <button type="submit" class="btn primary">Enregistrer</button>

@@ -367,3 +367,7 @@ h3 {
     font-size: 0.55rem;
   }
 }
+.chart-box {
+  position: relative;
+  height: 200px;
+}

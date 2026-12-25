@@ -115,18 +115,7 @@
         <section class="charts">
           <div class="card small">
             <h3>Événements par catégorie</h3>
-            <div class="round">
-              <div class="pie">
-                <span class="p1">35%</span><span class="p2">25%</span><span class="p3">20%</span>
-              </div>
-              <div class="legend">
-                <div class="blue">Informatique</div>
-                <div class="green">Sport</div>
-                <div class="yellow">Entrepreneuriat</div>
-                <div class="red">IA</div>
-                <div class="purple">Culture</div>
-              </div>
-            </div>
+            <div class="chart-box"><canvas id="chart-categories"></canvas></div>
           </div>
 
           <div class="card small">
@@ -218,6 +207,7 @@
       </main>
     </div>
     <script src="../js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../js/dashboard.js"></script>
     <script src="../js/theme.js"></script>
   </body>
