@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/theme.js" defer></script>
     <script src="../js/salles.js" defer></script>
   </head>
   <body>
@@ -66,23 +68,36 @@
             <p>Gérez les salles de l’université</p>
           </div>
           <div class="banner-buttons">
-            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a id="btn-ajouter" class="btn white" href="#modal"><i class="fa-solid fa-plus"></i> Ajouter une salle</a>
+            <button id="btn-export" class="btn glass">
+              <i class="fa-solid fa-download"></i> Exporter CSV
+            </button>
+            <a id="btn-ajouter" class="btn white" href="#modal"
+              ><i class="fa-solid fa-plus"></i> Ajouter une salle</a
+            >
           </div>
         </section>
 
         <!-- Statistiques -->
         <section class="stats">
           <div class="stat blue"><strong id="stat-total">25</strong><span>Total</span></div>
-          <div class="stat green"><strong id="stat-disponibles">12</strong><span>Disponibles</span></div>
-          <div class="stat yellow"><strong id="stat-maintenance">3</strong><span>Maintenance</span></div>
+          <div class="stat green">
+            <strong id="stat-disponibles">12</strong><span>Disponibles</span>
+          </div>
+          <div class="stat yellow">
+            <strong id="stat-maintenance">3</strong><span>Maintenance</span>
+          </div>
           <div class="stat purple"><strong id="stat-places">2 400</strong><span>Places</span></div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher par nom ou numéro" />
+            <input
+              type="search"
+              id="recherche"
+              aria-label="Recherche"
+              placeholder="Rechercher par nom ou numéro"
+            />
             <select id="filtre-batiment" aria-label="Bâtiment">
               <option value="">Bâtiment</option>
               <option>Bâtiment A</option>

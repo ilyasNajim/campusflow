@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,7 +65,7 @@
             <div class="periods">
               <button>Jour</button>
               <button>Semaine</button>
-              <button class="active">Mois</button>
+              <button>Mois</button>
               <button>Année</button>
             </div>
             <select aria-label="Catégorie">
@@ -81,32 +81,32 @@
         <section class="kpis">
           <div class="kpi blue">
             <i class="fa-solid fa-users"></i>
-            <strong>1 250</strong>
+            <strong>0</strong>
             <span>Total étudiants</span>
           </div>
           <div class="kpi green">
             <i class="fa-solid fa-star"></i>
-            <strong>18</strong>
+            <strong>0</strong>
             <span>Clubs actifs</span>
           </div>
           <div class="kpi purple">
             <i class="fa-solid fa-calendar-days"></i>
-            <strong>45</strong>
+            <strong>0</strong>
             <span>Événements</span>
           </div>
           <div class="kpi yellow">
             <i class="fa-solid fa-square-check"></i>
-            <strong>2 340</strong>
+            <strong>0</strong>
             <span>Inscriptions</span>
           </div>
           <div class="kpi teal">
             <i class="fa-solid fa-door-open"></i>
-            <strong>12</strong>
+            <strong>0</strong>
             <span>Salles dispo.</span>
           </div>
           <div class="kpi red">
             <i class="fa-solid fa-clock"></i>
-            <strong>20</strong>
+            <strong>0</strong>
             <span>À venir</span>
           </div>
         </section>
@@ -120,92 +120,47 @@
 
           <div class="card small">
             <h3>Statut des inscriptions</h3>
-            <div class="round">
-              <div class="donut">
-                <div><strong>70%</strong><small>confirmées</small></div>
-              </div>
-              <div class="legend">
-                <div class="green">Confirmées</div>
-                <div class="yellow">En attente</div>
-                <div class="red">Annulées</div>
-              </div>
-            </div>
+            <div class="chart-box"><canvas id="chart-statuts"></canvas></div>
           </div>
 
           <div class="card small evolution">
             <h3>Évolution des inscriptions</h3>
-            <div class="plot">
-              <div class="y"><span>1.5k</span><span>1k</span><span>500</span><span>0</span></div>
-              <!-- une courbe ne peut pas se dessiner avec des div : petit SVG -->
-              <svg class="line" viewBox="0 0 300 150" preserveAspectRatio="none">
-                <polygon
-                  points="0,135 30,100 65,120 100,65 135,85 175,45 215,60 250,35 270,50 300,10 300,150 0,150"
-                />
-                <polyline
-                  points="0,135 30,100 65,120 100,65 135,85 175,45 215,60 250,35 270,50 300,10"
-                />
-              </svg>
-            </div>
-            <div class="x">
-              <span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span
-              ><span>Juin</span>
-            </div>
+            <div class="chart-box"><canvas id="chart-evolution"></canvas></div>
           </div>
 
           <div class="card large">
             <h3>Participation aux événements</h3>
-            <div class="bars">
-              <div class="bar blue" style="height: 67%"><span>Hackathon</span></div>
-              <div class="bar green" style="height: 77%"><span>Conférence</span></div>
-              <div class="bar purple" style="height: 100%"><span>Compétition</span></div>
-              <div class="bar yellow" style="height: 70%"><span>Atelier</span></div>
-              <div class="bar red" style="height: 97%"><span>Journée</span></div>
-            </div>
+            <div class="chart-box"><canvas id="chart-participation"></canvas></div>
           </div>
 
           <div class="card large">
             <h3>Capacité vs Participation</h3>
-            <div class="plot">
-              <div class="y"><span>300</span><span>200</span><span>100</span><span>0</span></div>
-              <div class="points">
-                <div class="dot blue" style="left: 6%; bottom: 20%"></div>
-                <div class="dot green" style="left: 20%; bottom: 29%"></div>
-                <div class="dot purple" style="left: 31%; bottom: 33%"></div>
-                <div class="dot yellow" style="left: 32%; bottom: 44%"></div>
-                <div class="dot red" style="left: 44%; bottom: 36%"></div>
-                <div class="dot blue" style="left: 47%; bottom: 56%"></div>
-                <div class="dot purple" style="left: 52%; bottom: 39%"></div>
-                <div class="dot green" style="left: 54%; bottom: 27%"></div>
-                <div class="dot yellow" style="left: 61%; bottom: 51%"></div>
-                <div class="dot red" style="left: 79%; bottom: 42%"></div>
-                <div class="dot blue" style="left: 89%; bottom: 67%"></div>
-              </div>
-            </div>
-            <div class="x"><span>0</span><span>100</span><span>200</span><span>300</span></div>
+            <div class="chart-box"><canvas id="chart-capacite"></canvas></div>
           </div>
 
           <div class="card activity">
             <h3>Activités récentes</h3>
             <div class="item blue">
               <i class="fa-solid fa-user-plus"></i>
-              <div><strong>Nouvel étudiant</strong><small>Il y a 2 h</small></div>
+              <div><strong>Nouvel étudiant</strong><small>Aucun</small></div>
             </div>
             <div class="item red">
               <i class="fa-solid fa-calendar-plus"></i>
-              <div><strong>Nouvel événement</strong><small>Il y a 3 h</small></div>
+              <div><strong>Nouvel événement</strong><small>Aucun</small></div>
             </div>
             <div class="item green">
               <i class="fa-solid fa-square-check"></i>
-              <div><strong>Nouvelle inscription</strong><small>Il y a 4 h</small></div>
+              <div><strong>Nouvelle inscription</strong><small>Aucun</small></div>
             </div>
             <div class="item purple">
               <i class="fa-solid fa-door-open"></i>
-              <div><strong>Salle réservée</strong><small>Il y a 5 h</small></div>
+              <div><strong>Nouvelle salle</strong><small>Aucun</small></div>
             </div>
           </div>
         </section>
       </main>
     </div>
+
     <script src="../js/auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../js/dashboard.js"></script>

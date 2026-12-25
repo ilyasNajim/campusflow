@@ -371,3 +371,9 @@ h3 {
   position: relative;
   height: 200px;
 }
+.large {
+  align-self: start;
+}
+.charts {
+  align-items: start;
+}

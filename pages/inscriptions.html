@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/theme.js" defer></script>
     <script src="../js/inscriptions.js" defer></script>
   </head>
   <body>
@@ -68,7 +70,9 @@
             <p>Suivez les inscriptions aux événements</p>
           </div>
           <div class="banner-buttons">
-            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <button id="btn-export" class="btn glass">
+              <i class="fa-solid fa-download"></i> Exporter CSV
+            </button>
             <a id="btn-ajouter" class="btn white" href="#modal"
               ><i class="fa-solid fa-plus"></i> Ajouter une inscription</a
             >
@@ -78,15 +82,24 @@
         <!-- Statistiques -->
         <section class="stats">
           <div class="stat blue"><strong id="stat-total">2 340</strong><span>Total</span></div>
-          <div class="stat green"><strong id="stat-confirmees">1 638</strong><span>Confirmées</span></div>
-          <div class="stat yellow"><strong id="stat-attente">468</strong><span>En attente</span></div>
+          <div class="stat green">
+            <strong id="stat-confirmees">1 638</strong><span>Confirmées</span>
+          </div>
+          <div class="stat yellow">
+            <strong id="stat-attente">468</strong><span>En attente</span>
+          </div>
           <div class="stat red"><strong id="stat-annulees">234</strong><span>Annulées</span></div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher un étudiant" />
+            <input
+              type="search"
+              id="recherche"
+              aria-label="Recherche"
+              placeholder="Rechercher un étudiant"
+            />
             <select id="filtre-evenement" aria-label="Événement">
               <option value="">Événement</option>
               <option>Hackathon</option>
@@ -177,9 +190,7 @@
                 </tr>
                 <tr>
                   <td data-label="ID">INS004</td>
-                  <td data-label="Étudiant"
-                    ><span class="initial yellow">F</span>Fatima Zahra</td
-                  >
+                  <td data-label="Étudiant"><span class="initial yellow">F</span>Fatima Zahra</td>
                   <td data-label="Événement">Tournoi</td>
                   <td data-label="Date">09/12/2026</td>
                   <td data-label="Statut"><span class="badge red">Annulée</span></td>
