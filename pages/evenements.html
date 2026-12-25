@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+    <script src="../js/evenements.js" defer></script>
   </head>
   <body>
     <input type="checkbox" id="menu-toggle" />
@@ -67,8 +68,8 @@
             <p>Organisez et suivez les événements</p>
           </div>
           <div class="banner-buttons">
-            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a class="btn white" href="#modal"
+            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a id="btn-ajouter" class="btn white" href="#modal"
               ><i class="fa-solid fa-plus"></i> Ajouter un événement</a
             >
           </div>
@@ -76,35 +77,35 @@
 
         <!-- Statistiques -->
         <section class="stats">
-          <div class="stat blue"><strong>45</strong><span>Total</span></div>
-          <div class="stat purple"><strong>20</strong><span>À venir</span></div>
-          <div class="stat green"><strong>25</strong><span>Terminés</span></div>
-          <div class="stat yellow"><strong>2 340</strong><span>Inscrits</span></div>
+          <div class="stat blue"><strong id="stat-total">45</strong><span>Total</span></div>
+          <div class="stat purple"><strong id="stat-avenir">20</strong><span>À venir</span></div>
+          <div class="stat green"><strong id="stat-termines">25</strong><span>Terminés</span></div>
+          <div class="stat yellow"><strong id="stat-inscrits">2 340</strong><span>Inscrits</span></div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" aria-label="Recherche" placeholder="Rechercher par titre" />
-            <select aria-label="Catégorie">
-              <option>Catégorie</option>
+            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher par titre" />
+            <select id="filtre-categorie" aria-label="Catégorie">
+              <option value="">Catégorie</option>
               <option>Informatique</option>
               <option>IA</option>
               <option>Sport</option>
             </select>
-            <select aria-label="Statut">
-              <option>Statut</option>
+            <select id="filtre-statut" aria-label="Statut">
+              <option value="">Statut</option>
               <option>À venir</option>
               <option>En cours</option>
               <option>Terminé</option>
             </select>
-            <select aria-label="Club">
-              <option>Club</option>
+            <select id="filtre-club" aria-label="Club">
+              <option value="">Club</option>
               <option>Club Info</option>
               <option>Club IA</option>
               <option>Club Sportif</option>
             </select>
-            <button class="btn soft">Réinitialiser</button>
+            <button id="reinitialiser" class="btn soft">Réinitialiser</button>
           </div>
 
           <div class="table-box">
@@ -124,13 +125,13 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="corps-tableau">
                 <tr>
                   <td data-label="ID">EV001</td>
                   <td data-label="Titre">Hackathon</td>
                   <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
                   <td data-label="Club">Club Info</td>
-                  <td data-label="Salle">A1</td>
+                  <td data-label="Salle">Salle A1</td>
                   <td data-label="Date">25/01/2027</td>
                   <td data-label="Début">09:00</td>
                   <td data-label="Capacité">100</td>
@@ -153,7 +154,7 @@
                   <td data-label="Titre">Conférence IA</td>
                   <td data-label="Catégorie"><span class="badge purple">IA</span></td>
                   <td data-label="Club">Club IA</td>
-                  <td data-label="Salle">B2</td>
+                  <td data-label="Salle">Amphi C</td>
                   <td data-label="Date">28/01/2027</td>
                   <td data-label="Début">14:00</td>
                   <td data-label="Capacité">80</td>
@@ -176,7 +177,7 @@
                   <td data-label="Titre">Tournoi</td>
                   <td data-label="Catégorie"><span class="badge green">Sport</span></td>
                   <td data-label="Club">Club Sportif</td>
-                  <td data-label="Salle">G1</td>
+                  <td data-label="Salle">Amphi C</td>
                   <td data-label="Date">10/12/2026</td>
                   <td data-label="Début">10:00</td>
                   <td data-label="Capacité">200</td>
@@ -199,7 +200,7 @@
                   <td data-label="Titre">Atelier Web</td>
                   <td data-label="Catégorie"><span class="badge blue">Informatique</span></td>
                   <td data-label="Club">Club Info</td>
-                  <td data-label="Salle">B1</td>
+                  <td data-label="Salle">Salle D1</td>
                   <td data-label="Date">22/12/2026</td>
                   <td data-label="Début">15:00</td>
                   <td data-label="Capacité">40</td>
@@ -224,13 +225,13 @@
           <div class="pagination">
             <label
               >Lignes par page :
-              <select>
+              <select id="par-page">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
               </select></label
             >
-            <div class="pages">
+            <div class="pages" id="pages">
               <button>‹</button><button class="active">1</button><button>2</button><button>3</button
               ><button>›</button>
             </div>
@@ -253,52 +254,49 @@
 
         <!-- Fenêtre modale -->
         <div class="modal" id="modal">
-          <form class="modal-box wide">
+          <form id="form-evenement" class="modal-box wide">
             <div class="modal-head">
               <h3>Ajouter un événement</h3>
               <a href="#" aria-label="Fermer">✕</a>
             </div>
             <div class="fields three">
-              <label>Titre<input type="text" /></label>
+              <label>Titre<input type="text" id="titre" /></label>
               <label
-                >Catégorie<select>
+                >Catégorie<select id="categorie">
                   <option>Informatique</option>
                   <option>IA</option>
                   <option>Sport</option>
                 </select></label
               >
               <label
-                >Club organisateur<select>
+                >Club organisateur<select id="club">
                   <option>Club Info</option>
                   <option>Club IA</option>
                   <option>Club Sportif</option>
                 </select></label
               >
               <label
-                >Salle<select>
-                  <option>A1</option>
-                  <option>B2</option>
-                  <option>G1</option>
-                  <option>B1</option>
+                >Salle<select id="salle">
+                  <!-- Les options sont ajoutées par JavaScript à partir des salles existantes -->
                 </select></label
               >
-              <label>Date<input type="date" /></label>
-              <label>Heure de début<input type="time" /></label>
-              <label>Heure de fin<input type="time" /></label>
-              <label>Capacité maximale<input type="number" /></label>
-              <label>Image<input type="text" /></label>
+              <label>Date<input type="date" id="date" /></label>
+              <label>Heure de début<input type="time" id="heureDebut" /></label>
+              <label>Heure de fin<input type="time" id="heureFin" /></label>
+              <label>Capacité maximale<input type="number" id="capacite" /></label>
+              <label>Image<input type="text" id="image" /></label>
               <label
-                >Statut<select>
+                >Statut<select id="statut">
                   <option>À venir</option>
                   <option>En cours</option>
                   <option>Terminé</option>
                 </select></label
               >
-              <label class="wide">Description<input type="text" /></label>
+              <label class="wide">Description<input type="text" id="description" /></label>
             </div>
             <div class="modal-buttons">
               <a class="btn soft" href="#">Annuler</a>
-              <button type="button" class="btn primary">Enregistrer</button>
+              <button type="submit" class="btn primary">Enregistrer</button>
             </div>
           </form>
         </div>
