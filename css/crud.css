@@ -318,6 +318,8 @@ th[data-tri] {
 }
 .details {
   white-space: pre-line;
+}
+
 /* Pages Événements, Inscriptions et Salles : modale 3 colonnes + règles métier */
 .modal-box.wide {
   max-width: 860px;
