@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/crud.css" />
     <link rel="stylesheet" href="../css/dark.css" />
+    <script src="../js/salles.js" defer></script>
   </head>
   <body>
     <input type="checkbox" id="menu-toggle" />
@@ -65,37 +66,37 @@
             <p>Gérez les salles de l’université</p>
           </div>
           <div class="banner-buttons">
-            <button class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
-            <a class="btn white" href="#modal"><i class="fa-solid fa-plus"></i> Ajouter une salle</a>
+            <button id="btn-export" class="btn glass"><i class="fa-solid fa-download"></i> Exporter CSV</button>
+            <a id="btn-ajouter" class="btn white" href="#modal"><i class="fa-solid fa-plus"></i> Ajouter une salle</a>
           </div>
         </section>
 
         <!-- Statistiques -->
         <section class="stats">
-          <div class="stat blue"><strong>25</strong><span>Total</span></div>
-          <div class="stat green"><strong>12</strong><span>Disponibles</span></div>
-          <div class="stat yellow"><strong>3</strong><span>Maintenance</span></div>
-          <div class="stat purple"><strong>2 400</strong><span>Places</span></div>
+          <div class="stat blue"><strong id="stat-total">25</strong><span>Total</span></div>
+          <div class="stat green"><strong id="stat-disponibles">12</strong><span>Disponibles</span></div>
+          <div class="stat yellow"><strong id="stat-maintenance">3</strong><span>Maintenance</span></div>
+          <div class="stat purple"><strong id="stat-places">2 400</strong><span>Places</span></div>
         </section>
 
         <!-- Filtres, tableau et pagination -->
         <section class="panel">
           <div class="filters">
-            <input type="search" aria-label="Recherche" placeholder="Rechercher par nom ou numéro" />
-            <select aria-label="Bâtiment">
-              <option>Bâtiment</option>
+            <input type="search" id="recherche" aria-label="Recherche" placeholder="Rechercher par nom ou numéro" />
+            <select id="filtre-batiment" aria-label="Bâtiment">
+              <option value="">Bâtiment</option>
               <option>Bâtiment A</option>
               <option>Bâtiment B</option>
               <option>Bâtiment C</option>
               <option>Bâtiment D</option>
             </select>
-            <select aria-label="Type">
-              <option>Type</option>
+            <select id="filtre-type" aria-label="Type">
+              <option value="">Type</option>
               <option>Cours</option>
               <option>Laboratoire</option>
               <option>Amphithéâtre</option>
             </select>
-            <button class="btn soft">Réinitialiser</button>
+            <button id="reinitialiser" class="btn soft">Réinitialiser</button>
           </div>
 
           <div class="table-box">
@@ -112,7 +113,7 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="corps-tableau">
                 <tr>
                   <td data-label="ID">S001</td>
                   <td data-label="Nom">Salle A1</td>
@@ -200,13 +201,13 @@
           <div class="pagination">
             <label
               >Lignes par page :
-              <select>
+              <select id="par-page">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
               </select></label
             >
-            <div class="pages">
+            <div class="pages" id="pages">
               <button>‹</button><button class="active">1</button><button>2</button><button>3</button
               ><button>›</button>
             </div>
@@ -225,32 +226,32 @@
 
         <!-- Fenêtre modale -->
         <div class="modal" id="modal">
-          <form class="modal-box wide">
+          <form id="form-salle" class="modal-box wide">
             <div class="modal-head">
               <h3>Ajouter une salle</h3>
               <a href="#" aria-label="Fermer">✕</a>
             </div>
             <div class="fields three">
-              <label>Nom ou numéro<input type="text" /></label>
+              <label>Nom ou numéro<input type="text" id="nom" /></label>
               <label
-                >Bâtiment<select>
+                >Bâtiment<select id="batiment">
                   <option>Bâtiment A</option>
                   <option>Bâtiment B</option>
                   <option>Bâtiment C</option>
                   <option>Bâtiment D</option>
                 </select></label
               >
-              <label>Capacité<input type="number" /></label>
+              <label>Capacité<input type="number" id="capacite" /></label>
               <label
-                >Type de salle<select>
+                >Type de salle<select id="type">
                   <option>Cours</option>
                   <option>Laboratoire</option>
                   <option>Amphithéâtre</option>
                 </select></label
               >
-              <label>Équipements<input type="text" /></label>
+              <label>Équipements<input type="text" id="equipements" /></label>
               <label
-                >Disponible<select>
+                >Disponible<select id="disponible">
                   <option>Disponible</option>
                   <option>Maintenance</option>
                 </select></label
@@ -258,7 +259,7 @@
             </div>
             <div class="modal-buttons">
               <a class="btn soft" href="#">Annuler</a>
-              <button type="button" class="btn primary">Enregistrer</button>
+              <button type="submit" class="btn primary">Enregistrer</button>
             </div>
           </form>
         </div>

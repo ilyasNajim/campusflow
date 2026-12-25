@@ -39,10 +39,14 @@ const titreModal = document.querySelector(".modal-head h3");
 // Clé utilisée pour stocker les événements dans le LocalStorage du navigateur
 const CLE = "evenements";
 
-// Liste des salles de l'université.
-// Elle reprend exactement les salles de la page Salles (pages/salles.html).
+// Clé du LocalStorage des salles : la même que celle utilisée par la page Salles
+const CLE_SALLES = "salles";
+
+// Liste des salles utilisée par cette page (options de la modale + validation).
+// C'est une liste de secours si la page Salles n'a encore rien enregistré.
+// Elle est remplacée par les salles partagées au démarrage (chargerSallesPartagees).
 // disponible : false = salle en maintenance, elle ne peut pas être réservée.
-const salles = [
+let salles = [
   { nom: "Salle A1", capacite: 100, disponible: true },
   { nom: "Labo B2", capacite: 40, disponible: false },
   { nom: "Amphi C", capacite: 300, disponible: true },
@@ -85,6 +89,41 @@ let idEnModification = null; // null = mode ajout ; sinon = id de l'événement 
 /* ============================================================================
    3. CHARGEMENT ET SAUVEGARDE (LocalStorage)
    ============================================================================ */
+
+// Charge la liste des salles partagée avec la page Salles (clé "salles").
+// Quand une salle passe en maintenance dans la page Salles, cette liste
+// sert à désactiver son option dans la modale et à refuser les nouveaux événements.
+// Si rien n'est encore enregistré, on essaie data/salles.json puis on garde
+// la liste de secours de la section 2.
+async function chargerSallesPartagees() {
+  const sauvegarde = localStorage.getItem(CLE_SALLES);
+  let liste = null;
+
+  if (sauvegarde) {
+    liste = JSON.parse(sauvegarde);
+  } else {
+    try {
+      const response = await fetch("../data/salles.json");
+
+      if (response.ok) {
+        liste = await response.json();
+        localStorage.setItem(CLE_SALLES, JSON.stringify(liste));
+      }
+    } catch (error) {
+      console.error("Chargement des salles impossible :", error.message);
+    }
+  }
+
+  // On garde uniquement les champs utiles à cette page :
+  // nom, capacite et disponible (false = maintenance)
+  if (liste && liste.length > 0) {
+    salles = liste.map((s) => ({
+      nom: s.nom,
+      capacite: s.capacite,
+      disponible: s.disponible !== "Maintenance",
+    }));
+  }
+}
 
 // Charge les événements :
 // 1. Si des données existent déjà dans le LocalStorage, on les utilise.
@@ -684,6 +723,7 @@ formulaire.addEventListener("submit", enregistrerFormulaire);
 // Démarrage : appelé une seule fois quand la page se charge
 async function demarrer() {
   evenements = await chargerEvenements(); // LocalStorage ou fichier JSON initial
+  await chargerSallesPartagees(); // salles partagées de la page Salles
   remplirSelectSalles(); // crée les options de la liste "Salle"
   filtrerEvenements(); // premier affichage : tableau + statistiques + pagination
 }

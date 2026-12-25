@@ -1,0 +1,122 @@
+[
+  {
+    "id": "INS001",
+    "etudiantId": "ST001",
+    "etudiant": "Ahmed El Amrani",
+    "evenementId": "EV001",
+    "evenement": "Hackathon",
+    "dateInscription": "2026-12-05",
+    "statut": "Confirmée",
+    "presence": "Présent"
+  },
+  {
+    "id": "INS002",
+    "etudiantId": "ST002",
+    "etudiant": "Sara Benali",
+    "evenementId": "EV002",
+    "evenement": "Conférence IA",
+    "dateInscription": "2026-12-06",
+    "statut": "En attente",
+    "presence": "—"
+  },
+  {
+    "id": "INS003",
+    "etudiantId": "ST003",
+    "etudiant": "Youssef Karam",
+    "evenementId": "EV004",
+    "evenement": "Atelier Web",
+    "dateInscription": "2026-12-06",
+    "statut": "Confirmée",
+    "presence": "Absent"
+  },
+  {
+    "id": "INS004",
+    "etudiantId": "ST004",
+    "etudiant": "Fatima Zahra",
+    "evenementId": "EV003",
+    "evenement": "Tournoi",
+    "dateInscription": "2026-12-09",
+    "statut": "Annulée",
+    "presence": "—"
+  },
+  {
+    "id": "INS005",
+    "etudiantId": "ST001",
+    "etudiant": "Ahmed El Amrani",
+    "evenementId": "EV002",
+    "evenement": "Conférence IA",
+    "dateInscription": "2026-12-10",
+    "statut": "Confirmée",
+    "presence": "—"
+  },
+  {
+    "id": "INS006",
+    "etudiantId": "ST002",
+    "etudiant": "Sara Benali",
+    "evenementId": "EV001",
+    "evenement": "Hackathon",
+    "dateInscription": "2026-12-11",
+    "statut": "Confirmée",
+    "presence": "—"
+  },
+  {
+    "id": "INS007",
+    "etudiantId": "ST003",
+    "etudiant": "Youssef Karam",
+    "evenementId": "EV001",
+    "evenement": "Hackathon",
+    "dateInscription": "2026-12-12",
+    "statut": "En attente",
+    "presence": "—"
+  },
+  {
+    "id": "INS008",
+    "etudiantId": "ST004",
+    "etudiant": "Fatima Zahra",
+    "evenementId": "EV004",
+    "evenement": "Atelier Web",
+    "dateInscription": "2026-12-13",
+    "statut": "En attente",
+    "presence": "—"
+  },
+  {
+    "id": "INS009",
+    "etudiantId": "ST001",
+    "etudiant": "Ahmed El Amrani",
+    "evenementId": "EV005",
+    "evenement": "Workshop Git",
+    "dateInscription": "2026-12-14",
+    "statut": "Confirmée",
+    "presence": "—"
+  },
+  {
+    "id": "INS010",
+    "etudiantId": "ST002",
+    "etudiant": "Sara Benali",
+    "evenementId": "EV008",
+    "evenement": "Bootcamp Python",
+    "dateInscription": "2026-12-15",
+    "statut": "Confirmée",
+    "presence": "—"
+  },
+  {
+    "id": "INS011",
+    "etudiantId": "ST003",
+    "etudiant": "Youssef Karam",
+    "evenementId": "EV005",
+    "evenement": "Workshop Git",
+    "dateInscription": "2026-12-16",
+    "statut": "Annulée",
+    "presence": "—"
+  },
+  {
+    "id": "INS012",
+    "etudiantId": "ST004",
+    "etudiant": "Fatima Zahra",
+    "evenementId": "EV002",
+    "evenement": "Conférence IA",
+    "dateInscription": "2026-12-17",
+    "statut": "En attente",
+    "presence": "—"
+  }
+]
