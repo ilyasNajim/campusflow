@@ -164,3 +164,29 @@ main {
 .role-user .modal {
   display: none !important;
 }
+
+/* Arabe : le menu passe à droite */
+[dir="rtl"] .sidebar {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .content {
+  margin-left: 0;
+  margin-right: 248px;
+}
+[dir="rtl"] .logo i {
+  margin-right: 0;
+  margin-left: 10px;
+}
+[dir="rtl"] th {
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  [dir="rtl"] .content {
+    margin-right: 0;
+  }
+  [dir="rtl"] .sidebar {
+    transform: translateX(100%);
+  }
+}
